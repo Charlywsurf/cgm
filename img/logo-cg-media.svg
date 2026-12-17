@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 263" role="img" aria-labelledby="title">
+  <title id="title">CG Media</title>
+  <rect width="768" height="263" fill="#000"/>
+  <path fill="#ed0015" d="M42 14h190v39H93c-23 0-39 17-39 40v77c0 25 17 42 42 42h136v39H83c-47 0-71-28-71-77V83c0-43 11-69 30-69Z"/>
+  <path fill="#fff" d="M78 72h143v38h-91v37h72v37h-79c-26 0-43-17-43-42V72Z"/>
+  <path fill="#000" d="M162 109h71v76h-79c-26 0-43-17-43-42v-1h51v18h37v-18h-37v-33Z"/>
+  <text x="255" y="202" fill="#fff" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="177" font-weight="900" letter-spacing="-11">Media</text>
+</svg>

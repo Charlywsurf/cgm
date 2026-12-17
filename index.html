@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0c12" />
+    <meta name="description" content="Diseñamos carteles LED neón y letras 3D a medida para tu marca, tu casa o tu local. Consultanos por WhatsApp." />
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+    <link rel="apple-touch-icon" href="./img/favicon.svg" />
+    <title>Letras 3D & Carteles LED | CG Media Gráfica</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0c12;
+        --panel: #12141d;
+        --panel-soft: #171923;
+        --ink: #f5f4f7;
+        --muted: #a7a7b2;
+        --line: rgba(255,255,255,.12);
+        --pink: #ff4fa0;
+        --cyan: #44dcff;
+        --lime: #b9f36a;
+        --violet: #9b83ff;
+        --wa: #25d366;
+        --max: 1160px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+      .header {
+        position: sticky; top: 0; z-index: 20;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        background: rgba(11,12,18,.86); backdrop-filter: blur(16px);
+      }
+      .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; align-items: center; justify-content: center; width: 150px; height: 51px; flex: 0 0 auto; }
+      .brand img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+      .nav-links { display: flex; align-items: center; gap: 32px; color: #d4d3dc; font-size: 14px; }
+      .nav-links a:hover { color: var(--cyan); }
+      .nav-cta, .button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        border: 0; border-radius: 999px; padding: 12px 19px;
+        color: #07110b; background: var(--wa); font-weight: 800; font-size: 14px;
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+      .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.22); }
+      .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: var(--ink); background: transparent; font-size: 20px; }
+      .hero { position: relative; overflow: hidden; padding: 94px 0 86px; }
+      .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; border-radius: 50%; filter: blur(100px); opacity: .22; }
+      .hero::before { top: -210px; right: 3%; background: var(--pink); }
+      .hero::after { bottom: -250px; left: -100px; background: #4b69ff; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 44px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+      h1 { max-width: 680px; margin: 18px 0; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.055em; }
+      h1 span { color: var(--pink); text-shadow: 0 0 34px rgba(255,79,160,.45); }
+      .hero-copy { max-width: 560px; color: #bebec8; font-size: 17px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .button-outline { border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px; color: var(--ink); font-size: 14px; font-weight: 700; }
+      .button-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+      .hero-note { margin-top: 25px; color: var(--muted); font-size: 12px; }
+      .hero-art { min-height: 360px; display: grid; place-items: center; position: relative; }
+      .art-frame { position: relative; width: min(100%, 445px); aspect-ratio: 1.12; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 28px; background: linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015)); box-shadow: 0 25px 80px rgba(0,0,0,.45); }
+      .art-frame::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,79,160,.26); border-radius: 19px; }
+      .art-frame { overflow: hidden; isolation: isolate; }
+      .art-frame::before { z-index: 3; pointer-events: none; }
+      .promo-video { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #05060a; }
+      .promo-scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; animation: promo-scene 30s infinite; }
+      .promo-scene:nth-child(1) { animation-delay: -1.8s; }
+      .promo-scene:nth-child(2) { animation-delay: -25.8s; }
+      .promo-scene:nth-child(3) { animation-delay: -19.8s; }
+      .promo-scene:nth-child(4) { animation-delay: -13.8s; }
+      .promo-scene:nth-child(5) { animation-delay: -7.8s; }
+      .promo-scene img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.76) saturate(1.08); transform: scale(1.08); animation: promo-zoom 6s ease-in-out infinite alternate; }
+      .promo-scene::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(180deg,transparent,rgba(5,6,10,.94)); }
+      .promo-caption { position: absolute; z-index: 1; right: 25px; bottom: 25px; left: 25px; color: white; font-size: clamp(20px, 3vw, 30px); font-weight: 850; line-height: 1.05; letter-spacing: -.035em; text-shadow: 0 2px 16px #000; }
+      .promo-caption span { display: block; margin-bottom: 8px; color: var(--cyan); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+      .promo-play { position: absolute; z-index: 5; top: 18px; right: 18px; width: 38px; height: 38px; border: 1px solid #ffffff66; border-radius: 50%; color: #fff; background: #090a10a8; cursor: pointer; backdrop-filter: blur(8px); }
+      .promo-play:hover { border-color: var(--cyan); color: var(--cyan); }
+      .promo-progress { position: absolute; z-index: 4; right: 19px; bottom: 15px; left: 19px; height: 2px; overflow: hidden; background: #ffffff50; }
+      .promo-progress::after { content: ""; display: block; width: 100%; height: 100%; background: var(--cyan); transform: scaleX(0); transform-origin: left; animation: promo-progress 30s linear infinite; }
+      .promo-video.is-paused .promo-scene, .promo-video.is-paused .promo-progress::after { animation-play-state: paused; }
+      @keyframes promo-scene { 0%, 3% { opacity: 0; } 6%, 17% { opacity: 1; } 20%, 100% { opacity: 0; } }
+      @keyframes promo-zoom { from { transform: scale(1.08); } to { transform: scale(1.17); } }
+      @keyframes promo-progress { to { transform: scaleX(1); } }
+      @media (prefers-reduced-motion: reduce) {
+        .promo-scene, .promo-scene img, .promo-progress::after { animation: none; }
+        .promo-scene:first-child { opacity: 1; }
+      }
+      .art-chip { position: absolute; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: #e5e4eb; background: #11121a; font-size: 11px; font-weight: 700; box-shadow: 0 8px 25px #0008; }
+      .art-chip.one { top: 17%; left: -6%; color: var(--lime); }
+      .art-chip.two { right: -5%; bottom: 17%; color: var(--cyan); }
+      .section { padding: 86px 0; }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 32px; }
+      .section-heading h2 { margin: 10px 0 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.04em; }
+      .section-heading p { max-width: 430px; margin: 0; color: var(--muted); }
+      .services { background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 40%); }
+      .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .card { --accent: var(--pink); position: relative; display: flex; flex-direction: column; min-height: 100%; padding: 27px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); }
+      .card::after { content: ""; position: absolute; top: -90px; right: -90px; width: 190px; height: 190px; border-radius: 50%; background: var(--accent); opacity: .09; filter: blur(35px); }
+      .card:nth-child(2) { --accent: var(--violet); }
+      .card:nth-child(3) { --accent: var(--cyan); }
+      .card:nth-child(4) { --accent: var(--lime); }
+      .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 19px; }
+      .card-icon { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--accent), transparent 55%); border-radius: 15px; color: var(--accent); background: color-mix(in srgb, var(--accent), transparent 92%); font-size: 21px; }
+      .card-label { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      .card h3 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+      .card p { margin: 0 0 17px; color: #b6b6c1; font-size: 14px; }
+      .card ul { display: grid; gap: 9px; margin: 0 0 24px; padding: 0; list-style: none; color: #dedde4; font-size: 13px; }
+      .card li { display: flex; gap: 10px; align-items: flex-start; }
+      .card li::before { content: "✓"; color: var(--accent); font-weight: 900; }
+      .gallery { margin: 0 0 22px; }
+      .gallery-track { display: grid; grid-auto-columns: minmax(190px, 72%); grid-auto-flow: column; gap: 11px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent), transparent 22%) rgba(255,255,255,.08); padding-bottom: 8px; }
+      .gallery-item { display: block; min-width: 0; height: 148px; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 13px; background: #07080c; }
+      .gallery-item img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; }
+      .gallery-item:hover img { transform: scale(1.04); }
+      .gallery-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+      .gallery-controls button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: rgba(255,255,255,.04); font-size: 17px; cursor: pointer; }
+      .gallery-controls button:hover { border-color: var(--accent); background: rgba(255,255,255,.09); }
+      .gallery-hint { margin: 0 0 2px; color: var(--muted); font-size: 11px; }
+      .card .button { align-self: flex-start; margin-top: auto; padding: 11px 16px; font-size: 13px; }
+      .about { border-block: 1px solid rgba(255,255,255,.07); background: #101119; }
+      .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+      .about h2 { margin: 11px 0 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.08; letter-spacing: -.04em; }
+      .about-copy { color: #bdbdc7; }
+      .about-copy p { margin: 0 0 16px; }
+      .benefits { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 26px; }
+      .benefit { padding: 15px; border: 1px solid var(--line); border-radius: 14px; color: #efeff3; font-size: 12px; font-weight: 700; }
+      .benefit span { display: block; margin-bottom: 7px; color: var(--cyan); font-size: 18px; }
+      .contact { padding: 78px 0 90px; }
+      .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px 38px; border: 1px solid rgba(68,220,255,.24); border-radius: 24px; background: radial-gradient(ellipse at 90% 0%,rgba(68,220,255,.1),transparent 45%), #12141d; }
+      .contact-box h2 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.035em; }
+      .contact-box p { margin: 0; color: var(--muted); }
+      .footer { border-top: 1px solid var(--line); padding: 23px 0; color: #898995; font-size: 12px; }
+      .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+      .footer strong { color: #e9e8ee; }
+      .whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 15; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #07110b; background: var(--wa); box-shadow: 0 8px 30px rgba(37,211,102,.3); font-size: 24px; }
+      @media (max-width: 760px) {
+        .wrap { width: min(var(--max), calc(100% - 32px)); }
+        .nav { height: 66px; }
+        .brand { width: 126px; height: 43px; }
+        .menu-toggle { display: block; }
+        .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 24px 22px; flex-direction: column; align-items: stretch; gap: 16px; border-bottom: 1px solid var(--line); background: #0e0f16; }
+        .nav-links.open { display: flex; }
+        .nav-cta { text-align: center; }
+        .hero { padding: 66px 0 50px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+        .hero-art { min-height: 270px; }
+        .art-frame { width: min(88%, 390px); }
+        .art-chip.one { left: -3%; }
+        .art-chip.two { right: -2%; }
+        .section { padding: 62px 0; }
+        .section-heading { display: block; }
+        .section-heading p { margin-top: 14px; }
+        .cards { grid-template-columns: 1fr; }
+        .card { padding: 23px; }
+        .about-grid { grid-template-columns: 1fr; gap: 20px; }
+        .benefits { grid-template-columns: 1fr; }
+        .contact-box { align-items: flex-start; flex-direction: column; padding: 27px 23px; }
+        .footer-inner { align-items: flex-start; flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="nav wrap">
+        <a class="brand" href="#inicio" aria-label="CG Media Gráfica, inicio">
+          <img src="./img/logo_cg_media3.png" alt="CG Media" />
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#nosotros">Sobre el trabajo</a>
+          <a href="#contacto">Contacto</a>
+          <a class="nav-cta" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20consultar%20por%20carteles%20LED%20y%20letras%203D" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-grid wrap">
+          <div>
+            <span class="eyebrow">Letras 3D · Cartelería luminosa</span>
+            <h1>Tu idea, en otra <span>dimensión.</span></h1>
+            <p class="hero-copy">Diseñamos carteles LED neón y letras corpóreas a medida para que tu marca, tu local o tu espacio se hagan ver.</p>
+            <div class="hero-actions">
+              <a class="button" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20cotizar%20un%20cartel%20personalizado" target="_blank" rel="noopener">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+              <a class="button-outline" href="#servicios">Conocé los servicios ↓</a>
+            </div>
+            <p class="hero-note">Diseños personalizados · Asesoramiento directo · Consultas por WhatsApp</p>
+          </div>
+          <div class="hero-art" aria-label="Ejemplo ilustrativo de cartel LED de neón">
+            <div class="art-frame">
+              <div class="promo-video" aria-label="Presentación animada de carteles y trabajos de CG Media Gráfica">
+                <div class="promo-scene"><img src="./img/seccion1/01-neon-flex-led.png" alt="" /><div class="promo-caption"><span>Neón LED a medida</span>Tu idea cobra luz</div></div>
+                <div class="promo-scene"><img src="./img/seccion2/04-letra-grabada.png" alt="" /><div class="promo-caption"><span>Diseño y detalle</span>Hecho para destacar</div></div>
+                <div class="promo-scene"><img src="./img/seccion3/2.jpg" alt="" /><div class="promo-caption"><span>Volumen y presencia</span>Tu marca, en otra dimensión</div></div>
+                <div class="promo-scene"><img src="./img/seccion1/07-caja-acrilica.png" alt="" /><div class="promo-caption"><span>Terminaciones cuidadas</span>Luz que transforma espacios</div></div>
+                <div class="promo-scene"><img src="./img/seccion4/5.webp" alt="" /><div class="promo-caption"><span>Proyectos personalizados</span>Diseñamos para que te vean</div></div>
+                <div class="promo-progress" aria-hidden="true"></div>
+                <button class="promo-play" type="button" aria-label="Pausar presentación" aria-pressed="false">Ⅱ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" id="servicios">
+        <div class="wrap">
+          <div class="section-heading">
+            <div><span class="eyebrow">Elegí tu estilo</span><h2>Soluciones para que<br />te vean y te recuerden.</h2></div>
+            <p>Desde un detalle decorativo hasta una fachada que destaque: hacemos cada proyecto según tu espacio y tu identidad.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-top"><span class="card-icon" aria-hidden="true">✦</span><div><div class="card-label">Neón flexible</div><h3>Carteles LED Neón sobre MDF y Acrílico</h3></div></div>
+              <p>Hacé que tu marca o tu casa brillen con un cartel personalizado, con terminaciones cuidadas y una presencia que transforma cualquier espacio.</p>
+              <ul><li>Base de MDF para una estética cálida, rústica o moderna.</li><li>Base de acrílico con corte limpio y efecto visual flotante.</li><li>Diseños a medida, bajo consumo y larga durabilidad.</li><li>Fáciles de instalar en tu hogar, negocio o evento.</li></ul>
+              <div class="gallery" aria-label="Galería de carteles LED neón sobre MDF y acrílico">
+                <p class="gallery-hint">Deslizá para ver más · Tocá una imagen para ampliarla</p>
+                <div class="gallery-track">
+                  <a class="gallery-item" href="./img/seccion1/01-neon-flex-led.png" target="_blank" rel="noopener"><img src="./img/seccion1/01-neon-flex-led.png" alt="Cartel LED neón flex encendido"></a>
+                  <a class="gallery-item" href="./img/seccion1/02-uv-neon-flex-led.png" target="_blank" rel="noopener"><img src="./img/seccion1/02-uv-neon-flex-led.png" alt="Cartel LED neón con impresión UV"></a>
+                  <a class="gallery-item" href="./img/seccion1/07-caja-acrilica.png" target="_blank" rel="noopener"><img src="./img/seccion1/07-caja-acrilica.png" alt="Cartel luminoso con caja de acrílico"></a>
+                  <a class="gallery-item" href="./img/seccion1/08-lampara-escritorio.png" target="_blank" rel="noopener"><img src="./img/seccion1/08-lampara-escritorio.png" alt="Lámpara decorativa de neón para escritorio"></a>
+                  <!-- <a class="gallery-item" href="./img/seccion1/09-lienzo-neon.png" target="_blank" rel="noopener"><img src="./img/seccion1/08-lampara-escritorio.png" alt="Cartel neón montado sobre lienzo"></a> -->
+                </div>
+                <div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imágenes anteriores">‹</button><button type="button" class="gallery-next" aria-label="Imágenes siguientes">›</button></div>
+              </div>
+              <a class="button" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20cotizar%20un%20cartel%20LED%20Ne%C3%B3n%20sobre%20MDF%20o%20acr%C3%ADlico" target="_blank" rel="noopener">Cotizar este servicio ↗</a>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="card-icon" aria-hidden="true">⬡</span><div><div class="card-label">Volumen y luz</div><h3>Carteles LED Neón en Base 3D</h3></div></div>
+              <p>Llevá tu marca a otra dimensión. Combinamos la intensidad del neón con el relieve de una base 3D para crear letras y figuras con cuerpo propio.</p>
+              <ul><li>Más profundidad y presencia visual.</li><li>Formas y detalles adaptados a tu identidad.</li><li>Una pieza protagonista para fondos de fotos y espacios comerciales.</li></ul>
+              <div class="gallery" aria-label="Galería de carteles LED neón con base 3D">
+                <p class="gallery-hint">Deslizá para ver más · Tocá una imagen para ampliarla</p>
+                <div class="gallery-track">
+                  <a class="gallery-item" href="./img/seccion2/01-fondo-transparente.png" target="_blank" rel="noopener"><img src="./img/seccion2/01-fondo-transparente.png" alt="Letra corpórea grabada con iluminación"></a>
+                  <a class="gallery-item" href="./img/seccion2/02-fondo-blanco.png" target="_blank" rel="noopener"><img src="./img/seccion2/02-fondo-blanco.png" alt="Cartel decorativo con efecto espejo infinito"></a>
+                  <a class="gallery-item" href="./img/seccion2/03-fondo-negro.png" target="_blank" rel="noopener"><img src="./img/seccion2/03-fondo-negro.png" alt="Cartel LED neón con base espejada"></a>
+                  <a class="gallery-item" href="./img/seccion2/04-fondo-dorado.png" target="_blank" rel="noopener"><img src="./img/seccion2/04-fondo-dorado.png" alt="Cartel neón decorativo de marca"></a>
+                  <a class="gallery-item" href="./img/seccion2/05-fondo-espejo.png" target="_blank" rel="noopener"><img src="./img/seccion2/05-fondo-espejo.png" alt="Cartel neón decorativo de marca"></a>
+                  <a class="gallery-item" href="./img/seccion2/06-fondo-impresion-uv.png" target="_blank" rel="noopener"><img src="./img/seccion2/06-fondo-impresion-uv.png" alt="Cartel neón decorativo de marca"></a>
+                  
+                </div>
+                <div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imágenes anteriores">‹</button><button type="button" class="gallery-next" aria-label="Imágenes siguientes">›</button></div>
+              </div>
+              <a class="button" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20cotizar%20un%20cartel%20LED%20Ne%C3%B3n%20con%20base%203D" target="_blank" rel="noopener">Cotizar este servicio ↗</a>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="card-icon" aria-hidden="true">▣</span><div><div class="card-label">Exterior</div><h3>Carteles 3D Pixel LED para Exteriores</h3></div></div>
+              <p>Máxima visibilidad para tu fachada. Las letras corpóreas con Pixel LED destacan desde distintos ángulos y dan fuerza a la imagen de tu negocio.</p>
+              <ul><li>Diseño pensado para lucirse en exteriores.</li><li>Opciones de iluminación intensa y efectos programables.</li><li>Presencia tridimensional para que tu local se destaque.</li></ul>
+              <div class="gallery" aria-label="Galería de carteles 3D Pixel LED para exteriores">
+                <p class="gallery-hint">Deslizá para ver más · Tocá una imagen para ampliarla</p>
+                <div class="gallery-track">
+                  <a class="gallery-item" href="./img/seccion3/1.avif" target="_blank" rel="noopener"><img src="./img/seccion3/1.avif" alt="Letras corpóreas LED para fachada, ejemplo 1"></a>
+                  <a class="gallery-item" href="./img/seccion3/2.avif" target="_blank" rel="noopener"><img src="./img/seccion3/2.avif" alt="Letras corpóreas LED para fachada, ejemplo 2"></a>
+                  <a class="gallery-item" href="./img/seccion3/3.avif" target="_blank" rel="noopener"><img src="./img/seccion3/3.avif" alt="Letras corpóreas LED para fachada, ejemplo 3"></a>
+                  <a class="gallery-item" href="./img/seccion3/4.webp" target="_blank" rel="noopener"><img src="./img/seccion3/4.webp" alt="Letras corpóreas LED para fachada, ejemplo 3"></a>
+                  <a class="gallery-item" href="./img/seccion3/5.webp" target="_blank" rel="noopener"><img src="./img/seccion3/5.webp" alt="Letras corpóreas LED para fachada, ejemplo 3"></a>
+                  <a class="gallery-item" href="./img/seccion3/6.webp" target="_blank" rel="noopener"><img src="./img/seccion3/6.webp" alt="Letras corpóreas LED para fachada, ejemplo 3"></a>
+                </div>
+                <div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imágenes anteriores">‹</button><button type="button" class="gallery-next" aria-label="Imágenes siguientes">›</button></div>
+              </div>
+              <a class="button" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20cotizar%20un%20cartel%203D%20Pixel%20LED%20para%20exteriores" target="_blank" rel="noopener">Cotizar este servicio ↗</a>
+            </article>
+            <article class="card">
+              <div class="card-top"><span class="card-icon" aria-hidden="true">✧</span><div><div class="card-label">Interior</div><h3>Carteles 3D Pixel LED para Interiores</h3></div></div>
+              <p>Más que un cartel, una experiencia visual. Sumá movimiento y color a locales, bares, estudios y eventos con efectos de luz que invitan a mirar y fotografiar.</p>
+              <ul><li>Efectos y animaciones con píxeles direccionables.</li><li>Ideal para crear un punto llamativo y fotografiable.</li><li>Estructura 3D con acabados pensados para interiores.</li></ul>
+              <div class="gallery" aria-label="Galería de carteles 3D Pixel LED para interiores">
+                <p class="gallery-hint">Deslizá para ver más · Tocá una imagen para ampliarla</p>
+                <div class="gallery-track">
+                  <a class="gallery-item" href="./img/seccion4/1.webp" target="_blank" rel="noopener"><img src="./img/seccion4/1.webp" alt="Cartel Pixel LED para interior, ejemplo 1"></a>
+                  <a class="gallery-item" href="./img/seccion4/2.webp" target="_blank" rel="noopener"><img src="./img/seccion4/2.webp" alt="Cartel Pixel LED para interior, ejemplo 2"></a>
+                  <a class="gallery-item" href="./img/seccion4/3.webp" target="_blank" rel="noopener"><img src="./img/seccion4/3.webp" alt="Cartel Pixel LED para interior, ejemplo 3"></a>
+                   <a class="gallery-item" href="./img/seccion4/4.webp" target="_blank" rel="noopener"><img src="./img/seccion4/4.webp" alt="Cartel Pixel LED para interior, ejemplo 3"></a>
+                    <a class="gallery-item" href="./img/seccion4/5.avif" target="_blank" rel="noopener"><img src="./img/seccion4/5.avif" alt="Cartel Pixel LED para interior, ejemplo 3"></a>
+                     <a class="gallery-item" href="./img/seccion4/6.webp" target="_blank" rel="noopener"><img src="./img/seccion4/6.webp" alt="Cartel Pixel LED para interior, ejemplo 3"></a>
+                      <a class="gallery-item" href="./img/seccion4/7.webp" target="_blank" rel="noopener"><img src="./img/seccion4/7.webp" alt="Cartel Pixel LED para interior, ejemplo 3"></a>
+                </div>
+                <div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imágenes anteriores">‹</button><button type="button" class="gallery-next" aria-label="Imágenes siguientes">›</button></div>
+              </div>
+              <a class="button" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20cotizar%20un%20cartel%203D%20Pixel%20LED%20para%20interiores" target="_blank" rel="noopener">Cotizar este servicio ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="nosotros">
+        <div class="about-grid wrap">
+          <div><span class="eyebrow">De la idea al cartel</span><h2>Un diseño que habla de vos.</h2></div>
+          <div class="about-copy">
+            <p>Contanos qué querés comunicar, dónde va a estar instalado y qué estilo te gusta. Te ayudamos a elegir el formato y los materiales para convertir esa idea en una pieza luminosa y personal.</p>
+            <p>Mandanos tu logo, una referencia o simplemente una descripción. Cada propuesta se conversa de forma directa para que el resultado tenga sentido en tu espacio.</p>
+            <div class="benefits"><div class="benefit"><span>01</span>Diseño personalizado</div><div class="benefit"><span>02</span>Asesoramiento directo</div><div class="benefit"><span>03</span>Consultá por WhatsApp</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contacto">
+        <div class="contact-box wrap">
+          <div><h2>¿Tenés una idea? Hagámosla brillar.</h2><p>Escribinos y contanos qué cartel estás imaginando.</p></div>
+          <a class="button" href="https://wa.me/5491130494419?text=Hola%2C%20tengo%20una%20idea%20para%20un%20cartel%20y%20quisiera%20asesorarme" target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="footer-inner wrap"><span><strong>CG Media Gráfica</strong> · Letras 3D y carteles LED</span><span>Diseños que iluminan tus ideas.</span></div></footer>
+    <a class="whatsapp-float" href="https://wa.me/5491130494419?text=Hola%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">◉</a>
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.nav-links');
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+      });
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menú');
+      }));
+      const promo = document.querySelector('.promo-video');
+      const promoToggle = promo.querySelector('.promo-play');
+      promoToggle.addEventListener('click', () => {
+        const paused = promo.classList.toggle('is-paused');
+        promoToggle.textContent = paused ? '▶' : 'Ⅱ';
+        promoToggle.setAttribute('aria-pressed', String(paused));
+        promoToggle.setAttribute('aria-label', paused ? 'Reproducir presentación' : 'Pausar presentación');
+      });
+      document.querySelectorAll('.gallery').forEach((gallery) => {
+        const track = gallery.querySelector('.gallery-track');
+        const step = () => {
+          const item = track.querySelector('.gallery-item');
+          if (!item) return track.clientWidth;
+          const styles = getComputedStyle(track);
+          return item.getBoundingClientRect().width + (parseFloat(styles.columnGap) || 0);
+        };
+        gallery.querySelector('.gallery-prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+        gallery.querySelector('.gallery-next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      });
+    </script>
+  </body>
+</html>
