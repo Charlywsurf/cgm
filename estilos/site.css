@@ -192,7 +192,7 @@ h1 span {
   overflow: hidden;
   aspect-ratio: 1.24;
   border-radius: 17px;
-  background: radial-gradient(ellipse at center, #49334a, #17151f 75%);
+  background: #fff;
 }
 .showcase-image img { width: 100%; height: 100%; object-fit: contain; }
 .showcase-badge {
@@ -270,7 +270,7 @@ h1 span {
   position: relative;
   padding: 10px;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse at 50% 35%, #322736, #171821 75%);
+  background: #fff;
 }
 .product-image {
   position: relative;
@@ -278,7 +278,7 @@ h1 span {
   overflow: hidden;
   aspect-ratio: 1.6;
   border-radius: 14px;
-  background: #14151d;
+  background: #fff;
 }
 .product-image img { width: 100%; height: 100%; object-fit: contain; }
 .expand-icon {
@@ -402,7 +402,7 @@ h1 span {
 }
 .lightbox::backdrop { background: #08090edb; backdrop-filter: blur(6px); }
 .lightbox-inner { position: relative; padding: 12px; }
-.lightbox-image { width: 100%; height: min(68vh, 650px); object-fit: contain; border-radius: 12px; background: #101117; }
+.lightbox-image { width: 100%; height: min(68vh, 650px); object-fit: contain; border-radius: 12px; background: #fff; }
 .lightbox-close { position: absolute; top: 23px; right: 23px; }
 .lightbox-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 5px 3px; }
 .lightbox-caption { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
